@@ -5,6 +5,7 @@ import Image from "next/image";
 const Avatar = () => {
   return (
     <Image
+      alt="Logo"
       className="rounded-full"
       height="30"
       width="30"
