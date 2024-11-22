@@ -1,19 +1,26 @@
 "use client";
-
+import { signOut } from "next-auth/react";
 import { AiOutlineMenu } from "react-icons/ai";
 import Avatar from "../Avatar";
 import { useCallback, useState } from "react";
 import MenuItem from "./MenuItem";
 import useRegisterModal from "@/app/hooks/useRegisterModal";
+import useLoginModal from "@/app/hooks/useLoginModal";
+import { User } from "@prisma/client";
 
-const UserMenu = () => {
+interface userMenuProps {
+  currentUser?: User | null;
+}
+
+const UserMenu: React.FC<userMenuProps> = ({ currentUser }) => {
+  const registerModal = useRegisterModal();
+  const loginModal = useLoginModal();
+
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleOpen = useCallback(() => {
     setIsOpen((value) => !value);
   }, []);
-
-  const registerModal =useRegisterModal()
 
   return (
     <div className="relative">
@@ -38,10 +45,22 @@ const UserMenu = () => {
       {isOpen && (
         <div className="absolute rounded-xl shadow-md w-[40vw] md:w-3/4 bg-white overflow-hidden right-0 top-12 text-sm">
           <div className="flex flex-col cursor-pointer">
-            <>
-              <MenuItem onclick={() => {}} label="Login" />
-              <MenuItem onclick={registerModal.onOpen} label="Sign up" />
-            </>
+            {currentUser ? (
+              <>
+                <MenuItem onclick={() => {}} label="My trips" />
+                <MenuItem onclick={() => {}} label="My favorites" />
+                <MenuItem onclick={() => {}} label="My reservations" />
+                <MenuItem onclick={() => {}} label="My properties" />
+                <MenuItem onclick={() => {}} label="Airbnb my home" />
+                <hr />
+                <MenuItem onclick={() => signOut()} label="Logout" />
+              </>
+            ) : (
+              <>
+                <MenuItem onclick={loginModal.onOpen} label="Login" />
+                <MenuItem onclick={registerModal.onOpen} label="Sign up" />
+              </>
+            )}
           </div>
         </div>
       )}
