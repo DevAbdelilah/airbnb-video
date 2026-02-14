@@ -25,8 +25,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
-const currentUser =await getCurrentUser()
+  const currentUser = await getCurrentUser();
 
   return (
     <html lang="en">
@@ -35,7 +34,7 @@ const currentUser =await getCurrentUser()
           <ToasterProvider />
           <LoginModal />
           <RegisterModal />
-          <Navbar currentUser={currentUser}/>
+          <Navbar currentUser={currentUser} />
         </ClientOnly>
 
         {children}
